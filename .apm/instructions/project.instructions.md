@@ -22,7 +22,7 @@ npm run start    # Starts local dev server on port 3000
 
 ### Development
 - Use the modern-web-guidance skill for best practices in developing web pages and javascript.
-- When implementing a web page feature and modern-web-guidance is not available or doesn't apply, consult the MDN MCP server.
+- When implementing a web page feature also consult the MDN MCP server for guidance.
 
 ### CSS Development
 - For CSS layout and styling, opt to use TailwindCSS utility classes instead of writing custom CSS, unless a specific design requirement cannot be met with TailwindCSS.

@@ -12,6 +12,17 @@ targets:
 dependencies:
   apm:
     - netlify/context-and-tools
-  mcp: []
+    - GoogleChrome/modern-web-guidance/skills/modern-web-guidance
+    - ChromeDevTools/chrome-devtools-mcp
+  mcp:
+    - io.github.upstash/context7
+    - name: netlify
+      registry: false
+      transport: http
+      url: https://mcp.netlify.com/mcp
+    - name: mdn
+      registry: false
+      transport: http
+      url: https://mcp.mdn.mozilla.net/
 includes: auto
 scripts: {}
