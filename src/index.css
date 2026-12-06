@@ -1,3 +1,5 @@
+@reference "./common.css";
+
 .hero-image-container {
 	@apply w-full;
 	height: 32vh;
@@ -15,7 +17,7 @@
 	margin: 0 auto;
 }
 
-@screen md {
+@media (width >= 48rem) {
 	.hero-image-container {
 		height: 60vh;
 		background-size: cover;

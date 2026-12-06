@@ -1,3 +1,5 @@
+@reference "./common.css";
+
 table {
   @apply w-full;
   @apply table-auto;
@@ -30,7 +32,7 @@ th.gray-header {
   box-shadow: inset -10px 0 5px 0 rgb(0 0 0 / 0.05);
 }
 
-@screen md {
+@media (width >= 48rem) {
   .table-wrapper {
     box-shadow: none;
   }

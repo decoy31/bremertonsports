@@ -1,6 +1,40 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@source "../*.html";
+@source "../archive/**/*.html";
+@source "../youth/**/*.html";
+
+/* v4 CSS-first configuration (replaces tailwind.config.js theme.extend) */
+@theme {
+  --font-sans: 'Inter var', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --color-black: #292929;
+  --color-orange: #ffa33d;
+  --color-light-blue: #15a1d4;
+  --color-dark-blue: #0d0842;
+  --color-border-color: rgb(209 213 219 / 1);
+}
+
+@plugin "@tailwindcss/forms" {
+  strategy: base;
+}
+
+/* v4's container utility has no center/padding options; restore the v3 configuration. */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
+/* Preserve the v3 default border color (gray-200); v4 defaults border-* to currentColor. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
 
 body {
 	padding-bottom: 3rem;

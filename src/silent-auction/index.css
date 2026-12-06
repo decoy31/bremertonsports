@@ -1,3 +1,5 @@
+@reference "../common.css";
+
 .hero-image-container {
 	@apply w-full;
 	height: 25vh;

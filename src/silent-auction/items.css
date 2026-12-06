@@ -1,3 +1,5 @@
+@reference "../common.css";
+
 .item-photo-grid {
 	@apply columns-3;
 	@apply gap-4;
