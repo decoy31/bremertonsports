@@ -1,0 +1,997 @@
+lockfile_version: '4'
+apm_version: 0.39.4
+manifest_targets:
+- agent-skills
+- copilot
+dependencies:
+- repo_url: netlify/context-and-tools
+  name: netlify
+  host: github.com
+  resolved_commit: eb34416da28efb8db79ea52406710da808765116
+  version: 1.9.1
+  package_type: marketplace_plugin
+  deployed_files:
+  - .agents/skills/netlify-access-control
+  - .agents/skills/netlify-access-control/LICENSE
+  - .agents/skills/netlify-access-control/SKILL.md
+  - .agents/skills/netlify-access-control/references/two-layer-pattern.md
+  - .agents/skills/netlify-agent-runner
+  - .agents/skills/netlify-agent-runner/LICENSE
+  - .agents/skills/netlify-agent-runner/SKILL.md
+  - .agents/skills/netlify-ai-gateway
+  - .agents/skills/netlify-ai-gateway/LICENSE
+  - .agents/skills/netlify-ai-gateway/SKILL.md
+  - .agents/skills/netlify-blobs
+  - .agents/skills/netlify-blobs/LICENSE
+  - .agents/skills/netlify-blobs/SKILL.md
+  - .agents/skills/netlify-caching
+  - .agents/skills/netlify-caching/LICENSE
+  - .agents/skills/netlify-caching/SKILL.md
+  - .agents/skills/netlify-config
+  - .agents/skills/netlify-config/LICENSE
+  - .agents/skills/netlify-config/SKILL.md
+  - .agents/skills/netlify-database
+  - .agents/skills/netlify-database/LICENSE
+  - .agents/skills/netlify-database/SKILL.md
+  - .agents/skills/netlify-database/references/cli-commands.md
+  - .agents/skills/netlify-database/references/legacy-extension.md
+  - .agents/skills/netlify-database/references/local-dev.md
+  - .agents/skills/netlify-database/references/migration-from-extension.md
+  - .agents/skills/netlify-database/references/migrations.md
+  - .agents/skills/netlify-database/references/operational-footguns.md
+  - .agents/skills/netlify-deploy
+  - .agents/skills/netlify-deploy/LICENSE
+  - .agents/skills/netlify-deploy/SKILL.md
+  - .agents/skills/netlify-deploy/references/cli-commands.md
+  - .agents/skills/netlify-deploy/references/deployment-patterns.md
+  - .agents/skills/netlify-deploy/references/netlify-toml.md
+  - .agents/skills/netlify-edge-functions
+  - .agents/skills/netlify-edge-functions/LICENSE
+  - .agents/skills/netlify-edge-functions/SKILL.md
+  - .agents/skills/netlify-forms
+  - .agents/skills/netlify-forms/LICENSE
+  - .agents/skills/netlify-forms/SKILL.md
+  - .agents/skills/netlify-frameworks
+  - .agents/skills/netlify-frameworks/LICENSE
+  - .agents/skills/netlify-frameworks/SKILL.md
+  - .agents/skills/netlify-frameworks/references/astro.md
+  - .agents/skills/netlify-frameworks/references/nextjs.md
+  - .agents/skills/netlify-frameworks/references/nuxt.md
+  - .agents/skills/netlify-frameworks/references/sveltekit.md
+  - .agents/skills/netlify-frameworks/references/tanstack.md
+  - .agents/skills/netlify-frameworks/references/vite.md
+  - .agents/skills/netlify-functions
+  - .agents/skills/netlify-functions/LICENSE
+  - .agents/skills/netlify-functions/SKILL.md
+  - .agents/skills/netlify-identity
+  - .agents/skills/netlify-identity/LICENSE
+  - .agents/skills/netlify-identity/SKILL.md
+  - .agents/skills/netlify-identity/references/advanced-patterns.md
+  - .agents/skills/netlify-identity/references/authorization-and-sessions.md
+  - .agents/skills/netlify-image-cdn
+  - .agents/skills/netlify-image-cdn/LICENSE
+  - .agents/skills/netlify-image-cdn/SKILL.md
+  - .agents/skills/netlify-image-cdn/references/user-uploads.md
+  - .agents/skills/netlify-mcp-servers
+  - .agents/skills/netlify-mcp-servers/LICENSE
+  - .agents/skills/netlify-mcp-servers/SKILL.md
+  - .agents/skills/netlify-mcp-servers/references/authentication.md
+  - .agents/skills/netlify-mcp-servers/references/connecting-clients.md
+  - .agents/skills/netlify-mcp-servers/references/file-uploads.md
+  - .agents/skills/netlify-server
+  - .agents/skills/netlify-server/LICENSE
+  - .agents/skills/netlify-server/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/netlify-access-control/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-access-control/SKILL.md: sha256:a8b24f07cb233793551f0f69cc9689f6fe2df02c8e58f5dc5c665e2aee4340bc
+    .agents/skills/netlify-access-control/references/two-layer-pattern.md: sha256:adbf249e8132a4140f828cd98bf54bec451ecf2046125dc0f53dce5f05c9f0a6
+    .agents/skills/netlify-agent-runner/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-agent-runner/SKILL.md: sha256:b76e52a0251b36493e8ab0729cce9f68cb7adea5d0ae88cb3e6a0c9cbe028588
+    .agents/skills/netlify-ai-gateway/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-ai-gateway/SKILL.md: sha256:abaebc8c6e7898c94198680c862d79615ed68e6ea609dd01671f7183568325ce
+    .agents/skills/netlify-blobs/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-blobs/SKILL.md: sha256:3d678d6927757e3114633ff5ba68e37a52e04c044a3cc289c6c2ff7258903896
+    .agents/skills/netlify-caching/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-caching/SKILL.md: sha256:8355f0c45bc1a053544e960ca90b8c066882118c76801be5d246fc0f45f0c1cd
+    .agents/skills/netlify-config/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-config/SKILL.md: sha256:949bd6581c1910691e9a56e90db8ae89ab73fe32258570d6acabad385c129caf
+    .agents/skills/netlify-database/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-database/SKILL.md: sha256:4e4b0aa4d08858e4663704dc49358e8cb8981e66b68a6c39eda1f92c14991d4f
+    .agents/skills/netlify-database/references/cli-commands.md: sha256:60d73ff7df63585a38d49bb6d0f99507d48d0c273e1633eb5871b387ddd4278d
+    .agents/skills/netlify-database/references/legacy-extension.md: sha256:a14b2cec898a90b676b74642668e7766c13f261e9062c2a110107ba8a4dc9750
+    .agents/skills/netlify-database/references/local-dev.md: sha256:04530407381e06ecdd0474c59781616965e1082ecdd0849d9caddbfe9a4613ed
+    .agents/skills/netlify-database/references/migration-from-extension.md: sha256:1da69e090304b212937ba63bd6d22472c219a083e3662c84ee4f9e3170a05ada
+    .agents/skills/netlify-database/references/migrations.md: sha256:78bba1f1125c54dca09a7f0363cb094ee189b1fec7cae10cfd090e5df3e8520a
+    .agents/skills/netlify-database/references/operational-footguns.md: sha256:bbdbe1c1d06fbb2deb2e5ab426aca37f6d1a7f52fbfee698be9b4637ebd64d03
+    .agents/skills/netlify-deploy/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-deploy/SKILL.md: sha256:270039e85f09d3343832a37845cbe1fbf5a600e321dc641a0de40a0554fef80f
+    .agents/skills/netlify-deploy/references/cli-commands.md: sha256:ee13906271ce98bb94721af7f9681ee2d366c87f9db0e7a8c6e9ecd75599edfd
+    .agents/skills/netlify-deploy/references/deployment-patterns.md: sha256:30500141db7df8eb20a582965f0c502777c726dfef8edc4bf25f0c25078d591b
+    .agents/skills/netlify-deploy/references/netlify-toml.md: sha256:0020510798bfb441e2986ee17a6c153769ece334913680884da8d5a1764508eb
+    .agents/skills/netlify-edge-functions/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-edge-functions/SKILL.md: sha256:c152ffea3ed7e2563f8f66c06712c4264babad142c67071adae68391f2bff27f
+    .agents/skills/netlify-forms/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-forms/SKILL.md: sha256:41adbb98f0d37639d28573dfef65eca2f7ab7d3994839d59dc4c788ac69ddff3
+    .agents/skills/netlify-frameworks/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-frameworks/SKILL.md: sha256:1e75968abefff35445d97cd5861cbbec3b25019b756403cf60f84f5e2632322e
+    .agents/skills/netlify-frameworks/references/astro.md: sha256:df43ae1e6a21d269143e6ba9a20ebd2d10aac28654179d9aeb523d9ceee1773f
+    .agents/skills/netlify-frameworks/references/nextjs.md: sha256:c9f48ed0b2ae01fb9b0cea3c58b0091db20a73e3f486360ed9a6260545827fcd
+    .agents/skills/netlify-frameworks/references/nuxt.md: sha256:d935a1ccd54e0c47544f39994ddcbd5b692fc6064408c07f0a0c67147543dc19
+    .agents/skills/netlify-frameworks/references/sveltekit.md: sha256:368f998bba3b0d66a58674aa70f14033a3986f03ffdd9f93a0d0ae1d124363f5
+    .agents/skills/netlify-frameworks/references/tanstack.md: sha256:93381ec9b3ecfd569e234219940c28c261f36952a92a9f302ef1d932640c3867
+    .agents/skills/netlify-frameworks/references/vite.md: sha256:aa0ceb5e8e43b0522e0f44a1e0d9371ca7ff036e46a4a5c2facd2da0f19e58a3
+    .agents/skills/netlify-functions/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-functions/SKILL.md: sha256:00fecbd524f66dca587bd28edfa30bfb0aca78173e16f92e48bc07563e2e6ab8
+    .agents/skills/netlify-identity/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-identity/SKILL.md: sha256:38bbb662bafe6559500d06bfbd2b9e7035afc5a14404d5197e238a27f967a8eb
+    .agents/skills/netlify-identity/references/advanced-patterns.md: sha256:2f8a3132ef3e6658733d2a961a00e63d400d9261f5f88c395ea7343d6e46e929
+    .agents/skills/netlify-identity/references/authorization-and-sessions.md: sha256:e0ef37b2e84c1fc754607791b151d74b4941953d9bcd0793dc0c22450571a234
+    .agents/skills/netlify-image-cdn/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-image-cdn/SKILL.md: sha256:8c83a5a117e6bb14eeaeec840c9f7f6878706e122c55c10b799b3a426ec14ff6
+    .agents/skills/netlify-image-cdn/references/user-uploads.md: sha256:2cc17636becf88d71839dbcb56f552270f3ce778f8399916190abcc004bc76fb
+    .agents/skills/netlify-mcp-servers/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-mcp-servers/SKILL.md: sha256:ecb6f37c2803360dbc7aa776f7da15831055a2971bffe35e79de30285bfb6579
+    .agents/skills/netlify-mcp-servers/references/authentication.md: sha256:b5744bc1708d2e8e307e9462643e029b21a60e01466978a5174c881f40360178
+    .agents/skills/netlify-mcp-servers/references/connecting-clients.md: sha256:5cd62f54aaa392ab3bfc75a8270313b591d41caa65ff4bf40a9cf86a4a43f186
+    .agents/skills/netlify-mcp-servers/references/file-uploads.md: sha256:fd4c4f6770bfd379adf31304297dde42be5fb5b5e1bf8b221631f228ea18c066
+    .agents/skills/netlify-server/LICENSE: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+    .agents/skills/netlify-server/SKILL.md: sha256:020759c203f82658c5de563e8e77ef6050c3a763531b480c95b390626aa6718b
+  content_hash: sha256:4ff821502f1f07f39c496e0bc9a916638ae87170a9788fe9cc184e88292bd077
+  declared_license: MIT
+  carried_licenses:
+  - path: .apm/skills/netlify-access-control/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-agent-runner/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-ai-gateway/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-blobs/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-caching/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-config/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-database/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-deploy/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-edge-functions/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-forms/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-frameworks/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-functions/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-identity/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-image-cdn/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-mcp-servers/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: .apm/skills/netlify-server/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-access-control/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-agent-runner/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-ai-gateway/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-blobs/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-caching/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-config/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-database/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-deploy/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-edge-functions/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-forms/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-frameworks/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-functions/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-identity/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-image-cdn/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-mcp-servers/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: agent-plugin/skills/netlify-server/LICENSE
+    source: agent-plugin/LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-access-control/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-agent-runner/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-ai-gateway/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-blobs/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-caching/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-config/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-database/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-deploy/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-edge-functions/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-forms/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-frameworks/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-functions/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-identity/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-image-cdn/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-mcp-servers/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: codex/skills/netlify-server/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-access-control/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-agent-runner/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-ai-gateway/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-blobs/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-caching/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-config/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-database/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-deploy/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-edge-functions/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-forms/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-frameworks/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-functions/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-identity/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-image-cdn/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-mcp-servers/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  - path: skills/netlify-server/LICENSE
+    source: LICENSE
+    hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+  native_plugin:
+    name: netlify-skills
+    root: .agents/plugins/netlify-skills
+    fingerprint: sha256:54252a40bb365e4aea43a4e007a045b7be7f12d96992c05dbb55697d8afef749
+    marketplace:
+      name: apm-p-52455f0c
+      path: ./.agents/plugins
+  native_declared:
+  - copilot
+deployments:
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-access-control
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-access-control/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-access-control/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a8b24f07cb233793551f0f69cc9689f6fe2df02c8e58f5dc5c665e2aee4340bc
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-access-control/references/two-layer-pattern.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:adbf249e8132a4140f828cd98bf54bec451ecf2046125dc0f53dce5f05c9f0a6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-agent-runner
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-agent-runner/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-agent-runner/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:b76e52a0251b36493e8ab0729cce9f68cb7adea5d0ae88cb3e6a0c9cbe028588
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-ai-gateway
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-ai-gateway/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-ai-gateway/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:abaebc8c6e7898c94198680c862d79615ed68e6ea609dd01671f7183568325ce
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-blobs
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-blobs/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-blobs/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:3d678d6927757e3114633ff5ba68e37a52e04c044a3cc289c6c2ff7258903896
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-caching
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-caching/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-caching/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:8355f0c45bc1a053544e960ca90b8c066882118c76801be5d246fc0f45f0c1cd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-config
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-config/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-config/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:949bd6581c1910691e9a56e90db8ae89ab73fe32258570d6acabad385c129caf
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:4e4b0aa4d08858e4663704dc49358e8cb8981e66b68a6c39eda1f92c14991d4f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/references/cli-commands.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:60d73ff7df63585a38d49bb6d0f99507d48d0c273e1633eb5871b387ddd4278d
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/references/legacy-extension.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a14b2cec898a90b676b74642668e7766c13f261e9062c2a110107ba8a4dc9750
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/references/local-dev.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:04530407381e06ecdd0474c59781616965e1082ecdd0849d9caddbfe9a4613ed
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/references/migration-from-extension.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:1da69e090304b212937ba63bd6d22472c219a083e3662c84ee4f9e3170a05ada
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/references/migrations.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:78bba1f1125c54dca09a7f0363cb094ee189b1fec7cae10cfd090e5df3e8520a
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-database/references/operational-footguns.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:bbdbe1c1d06fbb2deb2e5ab426aca37f6d1a7f52fbfee698be9b4637ebd64d03
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-deploy
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-deploy/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-deploy/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:270039e85f09d3343832a37845cbe1fbf5a600e321dc641a0de40a0554fef80f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-deploy/references/cli-commands.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:ee13906271ce98bb94721af7f9681ee2d366c87f9db0e7a8c6e9ecd75599edfd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-deploy/references/deployment-patterns.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:30500141db7df8eb20a582965f0c502777c726dfef8edc4bf25f0c25078d591b
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-deploy/references/netlify-toml.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:0020510798bfb441e2986ee17a6c153769ece334913680884da8d5a1764508eb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-edge-functions
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-edge-functions/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-edge-functions/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:c152ffea3ed7e2563f8f66c06712c4264babad142c67071adae68391f2bff27f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-forms
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-forms/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-forms/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:41adbb98f0d37639d28573dfef65eca2f7ab7d3994839d59dc4c788ac69ddff3
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:1e75968abefff35445d97cd5861cbbec3b25019b756403cf60f84f5e2632322e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/references/astro.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:df43ae1e6a21d269143e6ba9a20ebd2d10aac28654179d9aeb523d9ceee1773f
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/references/nextjs.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:c9f48ed0b2ae01fb9b0cea3c58b0091db20a73e3f486360ed9a6260545827fcd
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/references/nuxt.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:d935a1ccd54e0c47544f39994ddcbd5b692fc6064408c07f0a0c67147543dc19
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/references/sveltekit.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:368f998bba3b0d66a58674aa70f14033a3986f03ffdd9f93a0d0ae1d124363f5
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/references/tanstack.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:93381ec9b3ecfd569e234219940c28c261f36952a92a9f302ef1d932640c3867
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-frameworks/references/vite.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:aa0ceb5e8e43b0522e0f44a1e0d9371ca7ff036e46a4a5c2facd2da0f19e58a3
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-functions
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-functions/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-functions/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:00fecbd524f66dca587bd28edfa30bfb0aca78173e16f92e48bc07563e2e6ab8
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-identity
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-identity/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-identity/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:38bbb662bafe6559500d06bfbd2b9e7035afc5a14404d5197e238a27f967a8eb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-identity/references/advanced-patterns.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:2f8a3132ef3e6658733d2a961a00e63d400d9261f5f88c395ea7343d6e46e929
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-identity/references/authorization-and-sessions.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:e0ef37b2e84c1fc754607791b151d74b4941953d9bcd0793dc0c22450571a234
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-image-cdn
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-image-cdn/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-image-cdn/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:8c83a5a117e6bb14eeaeec840c9f7f6878706e122c55c10b799b3a426ec14ff6
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-image-cdn/references/user-uploads.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:2cc17636becf88d71839dbcb56f552270f3ce778f8399916190abcc004bc76fb
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-mcp-servers
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-mcp-servers/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-mcp-servers/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:ecb6f37c2803360dbc7aa776f7da15831055a2971bffe35e79de30285bfb6579
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-mcp-servers/references/authentication.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:b5744bc1708d2e8e307e9462643e029b21a60e01466978a5174c881f40360178
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-mcp-servers/references/connecting-clients.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:5cd62f54aaa392ab3bfc75a8270313b591d41caa65ff4bf40a9cf86a4a43f186
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-mcp-servers/references/file-uploads.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:fd4c4f6770bfd379adf31304297dde42be5fb5b5e1bf8b221631f228ea18c066
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-server
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-server/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:a0a3cabb18cf4b1593f8f7556dbb102b935354241ecc9165198786e7bfd5532e
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/netlify-server/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - netlify/context-and-tools
+  active_owner: netlify/context-and-tools
+  content_hash: sha256:020759c203f82658c5de563e8e77ef6050c3a763531b480c95b390626aa6718b
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/project.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:7a54c31b4d12744052f4be31a53b7abf36cfc5d16653770a0a1a5b6360fd8687
+mcp_servers:
+- netlify
+mcp_configs:
+  netlify:
+    name: netlify
+    transport: http
+    registry: false
+    url: https://mcp.netlify.com/mcp
+mcp_target_servers: {}
+mcp_config_provenance:
+  netlify: netlify
+local_deployed_files:
+- .github/instructions/project.instructions.md
+local_deployed_file_hashes:
+  .github/instructions/project.instructions.md: sha256:7a54c31b4d12744052f4be31a53b7abf36cfc5d16653770a0a1a5b6360fd8687

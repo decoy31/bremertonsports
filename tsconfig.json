@@ -1,0 +1,10 @@
+{
+  "exclude": [
+    "node_modules",
+    "**/*.md",
+    "**/*.mdx"
+  ],
+  "watchOptions": {
+    "excludeFiles": ["**/*.md", "**/*.mdx"]
+  }
+}

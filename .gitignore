@@ -2,3 +2,7 @@ dist/
 node_modules/
 # Local Netlify folder
 .netlify
+
+
+# APM dependencies
+apm_modules/
