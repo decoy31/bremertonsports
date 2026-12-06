@@ -4,8 +4,8 @@
   "description": "Website code of bremertonsports.com",
   "main": "index.js",
   "engines": {
-    "node": "20.17.0",
-    "npm": "10.8.2"
+    "node": ">=20.18.0",
+    "npm": ">=10.8.2"
   },
   "scripts": {
     "start": "python3 -m http.server 3000",
