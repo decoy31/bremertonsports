@@ -6,7 +6,7 @@ Code for the [Bremerton Sports Center website](https://www.bremertonsports.com/)
 
 ## Initial Setup
 
-1. `nvm use 20.18.0`
+1. `nvm use 24.23.0`
 2. `npm i`
 3. `npm run build`
 

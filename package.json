@@ -4,7 +4,7 @@
   "description": "Website code of bremertonsports.com",
   "main": "index.js",
   "engines": {
-    "node": ">=20.18.0",
+    "node": ">=24.23.0",
     "npm": ">=10.8.2"
   },
   "scripts": {

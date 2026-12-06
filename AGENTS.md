@@ -15,7 +15,7 @@
 
 ### Environment Setup
 ```bash
-nvm use 20.18.0  # Required Node.js version
+nvm use 24.23.0  # Required Node.js version
 npm ci
 npm run build    # Builds all CSS files
 npm run start    # Starts local dev server on port 3000
