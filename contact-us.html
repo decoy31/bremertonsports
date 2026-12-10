@@ -55,12 +55,96 @@
         <p>Below you'll find the various ways you can contact Bremerton Sports Center.</p>
         <ul class="mt-4">
           <li><strong>Phone number:</strong> <a href="tel:+13604798388">(360) 479-8388</a></li>
-          <li><strong>General inquiries:</strong> <a href="mailto:guest.services@bremertonsports.com">guest.services@bremertonsports.com</a></li>
-          <li><strong>Soccer leagues inquiries:</strong> <a href="mailto:leagues@bremertonsports.com">leagues@bremertonsports.com</a></li>
-          <li><strong>Rental inquiries:</strong> <a href="mailto:reservations@bremertonsports.com">reservations@bremertonsports.com</a></li>
+          <li><strong>Cafe Lead:</strong> <a href="mailto:cafe@bremertonsports.com">cafe@bremertonsports.com</a></li>
           <li><strong>Feedback:</strong> <a href="mailto:feedback@bremertonsports.com">feedback@bremertonsports.com</a></li>
-          <li><strong>Advertising with us:</strong> <a href="mailto:brynn.james@bremertonsports.com">brynn.james@bremertonsports.com</a></li>
+          <li><strong>General Manager:</strong> <a href="mailto:gm@bremertonsports.com">gm@bremertonsports.com</a></li>
+          <li><strong>Guest Services / General Inquiries / Other:</strong> <a href="mailto:guest.services@bremertonsports.com">guest.services@bremertonsports.com</a></li>
+          <li><strong>Head Referee:</strong> <a href="mailto:ref@bremertonsports.com">ref@bremertonsports.com</a></li>
+          <li><strong>Krakens Academy Lead:</strong> <a href="mailto:krakens.academy@bremertonsports.com">krakens.academy@bremertonsports.com</a></li>
+          <li><strong>Leagues Coordinator:</strong> <a href="mailto:leagues@bremertonsports.com">leagues@bremertonsports.com</a></li>
+          <li><strong>Marketing and Advertising:</strong> <a href="mailto:gm@bremertonsports.com">gm@bremertonsports.com</a></li>
+          <li><strong>Reservations / Rentals Coordinator:</strong> <a href="mailto:reservations@bremertonsports.com">reservations@bremertonsports.com</a></li>
         </ul>
+      </section>
+
+      <section class="mt-6">
+        <h3 id="send-message" class="text-2xl sm:text-3xl">Send us a message</h3>
+        <p class="mt-4">Fields marked <span aria-hidden="true">*</span> are required.</p>
+        <form name="bsc-website-contact" method="POST" action="/contact-us-success" data-netlify="true" data-netlify-recaptcha="true" class="mt-4 max-w-xl" netlify>
+          <input type="hidden" name="subject" value="[From BSC Website]" />
+
+          <div class="mt-4">
+            <label class="block" for="contact-recipient">
+              Who should this go to? <span aria-hidden="true">*</span>
+            </label>
+            <select id="contact-recipient" name="recipient" required data-error="contact-recipient-error" class="mt-1 block w-full">
+              <option value="">Select a recipient</option>
+              <option value="cafe@bremertonsports.com">Cafe Lead</option>
+              <option value="feedback@bremertonsports.com">Feedback</option>
+              <option value="gm@bremertonsports.com">General Manager</option>
+              <option value="guest.services@bremertonsports.com">Guest Services / General Inquiries / Other</option>
+              <option value="ref@bremertonsports.com">Head Referee</option>
+              <option value="krakens.academy@bremertonsports.com">Krakens Academy Lead</option>
+              <option value="leagues@bremertonsports.com">Leagues Coordinator</option>
+              <option value="gm@bremertonsports.com">Marketing and Advertising</option>
+              <option value="reservations@bremertonsports.com">Reservations / Rentals Coordinator</option>
+            </select>
+            <div id="contact-recipient-error" class="error-msg hidden">
+              <span role="img" aria-label="Error">❌</span> Please choose a recipient.
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label class="block" for="contact-name">
+              Name <span aria-hidden="true">*</span>
+            </label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required data-error="contact-name-error" class="mt-1 block w-full" />
+            <div id="contact-name-error" class="error-msg hidden">
+              <span role="img" aria-label="Error">❌</span> Name is required.
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label class="block" for="contact-email">
+              Email address <span aria-hidden="true">*</span>
+            </label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required data-error="contact-email-error" class="mt-1 block w-full" />
+            <div id="contact-email-error" class="error-msg hidden">
+              <span role="img" aria-label="Error">❌</span> Email address is required.
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label class="block" for="contact-subject_line">
+              Subject <span aria-hidden="true">*</span>
+            </label>
+            <input id="contact-subject_line" name="subject_line" type="text" required data-error="contact-subject_line-error" class="mt-1 block w-full" />
+            <div id="contact-subject_line-error" class="error-msg hidden">
+              <span role="img" aria-label="Error">❌</span> Subject is required.
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <label class="block" for="contact-reason">
+              Reason for contacting <span aria-hidden="true">*</span>
+            </label>
+            <textarea id="contact-reason" name="reason" rows="5" required data-error="contact-reason-error" class="mt-1 block w-full"></textarea>
+            <div id="contact-reason-error" class="error-msg hidden">
+              <span role="img" aria-label="Error">❌</span> Reason for contacting is required.
+            </div>
+          </div>
+
+          <div class="mt-4" data-netlify-recaptcha="true"></div>
+
+          <div class="mt-4">
+            <button type="submit" class="rounded bg-light-blue px-4 py-2 font-semibold text-white hover:bg-dark-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue">Send message</button>
+          </div>
+        </form>
+        <p id="contact-form-status" role="status" aria-live="polite" class="mt-4"></p>
+        <p class="mt-4 hidden" id="contact-form-error-fallback">
+          If the form does not work, please call
+          <a href="tel:+13604798388">(360) 479-8388</a>.
+        </p>
       </section>
 
       <section class="mt-6">
@@ -115,6 +199,70 @@
       </small>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const form = document.querySelector('form[name="bsc-website-contact"]');
+      if (!form) return;
+      const statusEl = document.getElementById('contact-form-status');
+      const fallbackEl = document.getElementById('contact-form-error-fallback');
+      const submitButton = form.querySelector('button[type="submit"]');
+      let originalButtonText = submitButton ? submitButton.textContent : '';
+
+      const linkError = (input, shouldLink) => {
+        const errorId = input.dataset.error;
+        if (!errorId) return;
+        const ids = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shouldLink) {
+          ids.push(errorId);
+        }
+        if (ids.length) {
+          input.setAttribute('aria-describedby', ids.join(' '));
+        } else {
+          input.removeAttribute('aria-describedby');
+        }
+        const errorEl = document.getElementById(errorId);
+        if (errorEl) {
+          errorEl.classList.toggle('hidden', !shouldLink);
+        }
+        input.setAttribute('aria-invalid', shouldLink ? 'true' : 'false');
+      };
+
+      const fields = Array.from(form.querySelectorAll('[required]'));
+      fields.forEach((el) => linkError(el, false));
+
+      form.addEventListener('invalid', (event) => {
+        const el = event.target;
+        if (!el.dataset || !el.dataset.error) return;
+        linkError(el, true);
+      }, true);
+
+      form.addEventListener('input', (event) => {
+        const el = event.target;
+        if (!el.dataset || !el.dataset.error) return;
+        if (el.checkValidity()) linkError(el, false);
+      });
+
+      form.addEventListener('submit', async (event) => {
+        statusEl.textContent = '';
+        fallbackEl.classList.add('hidden');
+
+        if (!form.checkValidity()) {
+          const firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid) {
+            firstInvalid.focus();
+          }
+          return;
+        }
+
+        if (submitButton) {
+          originalButtonText = submitButton.textContent;
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending…';
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>
