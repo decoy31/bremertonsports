@@ -40,6 +40,8 @@
     "watch:qr-code-generator": "npx @tailwindcss/cli -i ./src/qr-code-generator.css -o ./dist/qr-code-generator.css --watch",
     "build:contact-us": "npx @tailwindcss/cli -i ./src/contact-us.css -o ./dist/contact-us.css",
     "watch:contact-us": "npx @tailwindcss/cli -i ./src/contact-us.css -o ./dist/contact-us.css --watch",
+    "build:contact-us-success": "npx @tailwindcss/cli -i ./src/contact-us-success.css -o ./dist/contact-us-success.css",
+    "watch:contact-us-success": "npx @tailwindcss/cli -i ./src/contact-us-success.css -o ./dist/contact-us-success.css --watch",
     "build:faq": "npx @tailwindcss/cli -i ./src/faq.css -o ./dist/faq.css",
     "watch:faq": "npx @tailwindcss/cli -i ./src/faq.css -o ./dist/faq.css --watch",
     "build:jobs": "npx @tailwindcss/cli -i ./src/jobs.css -o ./dist/jobs.css",
