@@ -70,33 +70,30 @@
       <section class="mt-6">
         <h3 id="send-message" class="text-2xl sm:text-3xl">Send us a message</h3>
         <p class="mt-4">Fields marked <span aria-hidden="true">*</span> are required.</p>
-        <form name="bsc-website-contact" method="POST" action="/contact-us-success" data-netlify="true" data-netlify-recaptcha="true" class="mt-4 max-w-xl" netlify>
-          <input type="hidden" name="subject" value="[From BSC Website]" />
-
-          <div class="mt-4">
-            <label class="block" for="contact-recipient">
-              Who should this go to? <span aria-hidden="true">*</span>
-            </label>
-            <select id="contact-recipient" name="recipient" required data-error="contact-recipient-error" class="mt-1 block w-full">
-              <option value="">Select a recipient</option>
-
-              <option value="tim.duffey@bremertonsports.com">Tim Duffey</option>
-
-
-              <option value="cafe@bremertonsports.com">Cafe Lead</option>
-              <option value="feedback@bremertonsports.com">Feedback</option>
-              <option value="gm@bremertonsports.com">General Manager</option>
-              <option value="guest.services@bremertonsports.com">Guest Services / General Inquiries / Other</option>
-              <option value="ref@bremertonsports.com">Head Referee</option>
-              <option value="krakens.academy@bremertonsports.com">Krakens Academy Lead</option>
-              <option value="leagues@bremertonsports.com">Leagues Coordinator</option>
-              <option value="gm@bremertonsports.com">Marketing and Advertising</option>
-              <option value="reservations@bremertonsports.com">Reservations / Rentals Coordinator</option>
-            </select>
-            <div id="contact-recipient-error" class="error-msg hidden">
-              <span role="img" aria-label="Error">❌</span> Please choose a recipient.
-            </div>
+        <div class="mt-4 max-w-xl">
+          <label class="block" for="contact-recipient">
+            Who should this go to? <span aria-hidden="true">*</span>
+          </label>
+          <select id="contact-recipient" required class="mt-1 block w-full">
+            <option value="">Select a recipient</option>
+            <option value="cafe@bremertonsports.com">Cafe Lead</option>
+            <option value="feedback@bremertonsports.com">Feedback</option>
+            <option value="gm@bremertonsports.com">General Manager</option>
+            <option value="guest.services@bremertonsports.com">Guest Services / General Inquiries / Other</option>
+            <option value="ref@bremertonsports.com">Head Referee</option>
+            <option value="krakens.academy@bremertonsports.com">Krakens Academy Lead</option>
+            <option value="leagues@bremertonsports.com">Leagues Coordinator</option>
+            <option value="gm@bremertonsports.com">Marketing and Advertising</option>
+            <option value="reservations@bremertonsports.com">Reservations / Rentals Coordinator</option>
+          </select>
+          <div id="contact-recipient-error" class="error-msg hidden">
+            <span role="img" aria-label="Error">❌</span> Please choose a recipient.
           </div>
+        </div>
+
+        <div id="contact-form-container" class="hidden">
+        <form name="bsc-website-contact" method="POST" action="/contact-us-success" data-netlify="true" data-netlify-recaptcha="true" class="mt-4 max-w-xl" netlify>
+          <input type="hidden" name="subject" value="[%{siteName} %{form_name} Form Submission (#%{submissionId})]" />
 
           <div class="mt-4">
             <label class="block" for="contact-name">
@@ -144,6 +141,7 @@
             <button type="submit" class="rounded bg-light-blue px-4 py-2 font-semibold text-white hover:bg-dark-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue">Send message</button>
           </div>
         </form>
+        </div>
         <p id="contact-form-status" role="status" aria-live="polite" class="mt-4"></p>
         <p class="mt-4 hidden" id="contact-form-error-fallback">
           If the form does not work, please call
@@ -206,10 +204,13 @@
 
   <script>
     (function () {
-      const form = document.querySelector('form[name="bsc-website-contact"]');
+      const recipientSelect = document.getElementById('contact-recipient');
+      const formContainer = document.getElementById('contact-form-container');
+      const form = formContainer ? formContainer.querySelector('form') : null;
       if (!form) return;
       const statusEl = document.getElementById('contact-form-status');
       const fallbackEl = document.getElementById('contact-form-error-fallback');
+      const subjectInput = document.getElementById('contact-subject_line');
       const submitButton = form.querySelector('button[type="submit"]');
       let originalButtonText = submitButton ? submitButton.textContent : '';
 
@@ -235,6 +236,38 @@
       const fields = Array.from(form.querySelectorAll('[required]'));
       fields.forEach((el) => linkError(el, false));
 
+      // Hide the form until a recipient is chosen; keep it in the DOM so
+      // Netlify's form detection and reCAPTCHA still apply at deploy time.
+      formContainer.classList.add('hidden');
+
+      subjectInput.addEventListener('change', (event) => {
+        const subjectInput = event.target;
+        const s = subjectInput.closest('form').elements.namedItem('subject');
+        s.value = s.defaultValue + (subjectInput.value ? ' - ' + subjectInput.value : '');
+      });
+
+      recipientSelect.addEventListener('change', () => {
+        if (recipientSelect.value) {
+          linkError(recipientSelect, false);
+          formContainer.classList.remove('hidden');
+          const recaptcha = form.querySelector('[data-netlify-recaptcha]');
+          if (recaptcha && typeof grecaptcha !== 'undefined' && grecaptcha.render) {
+            // The form was hidden when Netlify's script ran, so the reCAPTCHA
+            // widget may not have rendered; trigger it now that it's visible.
+            try {
+              const container = recaptcha.querySelector('iframe');
+              if (!container) {
+                grecaptcha.render(recaptcha);
+              }
+            } catch (e) {
+              // Netlify will validate server-side regardless.
+            }
+          }
+        } else {
+          formContainer.classList.add('hidden');
+        }
+      });
+
       form.addEventListener('invalid', (event) => {
         const el = event.target;
         if (!el.dataset || !el.dataset.error) return;
@@ -250,6 +283,13 @@
       form.addEventListener('submit', async (event) => {
         statusEl.textContent = '';
         fallbackEl.classList.add('hidden');
+
+        if (!recipientSelect.checkValidity()) {
+          linkError(recipientSelect, true);
+          recipientSelect.focus();
+          return;
+        }
+        linkError(recipientSelect, false);
 
         if (!form.checkValidity()) {
           const firstInvalid = form.querySelector(':invalid');
