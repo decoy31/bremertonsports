@@ -70,9 +70,7 @@
       <section class="mt-6">
         <h3 id="send-message" class="text-2xl sm:text-3xl">Send us a message</h3>
         <p class="mt-4">Fields marked <span aria-hidden="true">*</span> are required.</p>
-        <form name="bsc-website-contact" method="POST" action="/contact-us-success" data-netlify="true" data-netlify-recaptcha="true" class="mt-4 max-w-xl" netlify>
-          <input type="hidden" name="subject" value="[From BSC Website]" />
-
+        <form id="contact-form" name="bsc-website-contact" class="mt-4 max-w-xl">
           <div class="mt-4">
             <label class="block" for="contact-recipient">
               Who should this go to? <span aria-hidden="true">*</span>
@@ -119,29 +117,16 @@
           </div>
 
           <div class="mt-4">
-            <label class="block" for="contact-subject_line">
-              Subject <span aria-hidden="true">*</span>
-            </label>
-            <input id="contact-subject_line" name="subject_line" type="text" required data-error="contact-subject_line-error" class="mt-1 block w-full" />
-            <div id="contact-subject_line-error" class="error-msg hidden">
-              <span role="img" aria-label="Error">❌</span> Subject is required.
-            </div>
-          </div>
-
-          <div class="mt-4">
             <label class="block" for="contact-reason">
               Reason for contacting <span aria-hidden="true">*</span>
             </label>
-            <textarea id="contact-reason" name="reason" rows="5" required data-error="contact-reason-error" class="mt-1 block w-full"></textarea>
+            <textarea id="contact-reason" name="message" rows="5" required data-error="contact-reason-error" class="mt-1 block w-full"></textarea>
             <div id="contact-reason-error" class="error-msg hidden">
               <span role="img" aria-label="Error">❌</span> Reason for contacting is required.
             </div>
           </div>
-
-          <div class="mt-4" data-netlify-recaptcha="true"></div>
-
           <div class="mt-4">
-            <button type="submit" class="rounded bg-light-blue px-4 py-2 font-semibold text-white hover:bg-dark-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-blue">Send message</button>
+            <button type="submit" class="rounded bg-light-blue px-4 py-2 font-semibold text-white hover:bg-dark-blue focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-light-blue">Send message</button>
           </div>
         </form>
         <p id="contact-form-status" role="status" aria-live="polite" class="mt-4"></p>
@@ -206,8 +191,11 @@
 
   <script>
     (function () {
-      const form = document.querySelector('form[name="bsc-website-contact"]');
+      const SEND_MESSAGE_SCRIPT_URL = 'https://script.google.com/a/macros/bremertonsports.com/s/AKfycbyLNCROZzwBnwfSJVTT-Ptg9GQcB5FLG0uejpCIZCgN85wgvB7taiXiGp222pjCPzlEGQ/exec';
+      const form = document.getElementById('contact-form');
+
       if (!form) return;
+
       const statusEl = document.getElementById('contact-form-status');
       const fallbackEl = document.getElementById('contact-form-error-fallback');
       const submitButton = form.querySelector('button[type="submit"]');
@@ -248,14 +236,17 @@
       });
 
       form.addEventListener('submit', async (event) => {
+        event.preventDefault();
         statusEl.textContent = '';
         fallbackEl.classList.add('hidden');
 
         if (!form.checkValidity()) {
           const firstInvalid = form.querySelector(':invalid');
+
           if (firstInvalid) {
             firstInvalid.focus();
           }
+
           return;
         }
 
@@ -264,6 +255,27 @@
           submitButton.disabled = true;
           submitButton.textContent = 'Sending…';
         }
+
+        fetch(SEND_MESSAGE_SCRIPT_URL, {
+          method: 'POST',
+          body: new FormData(form),
+          redirect: 'follow',
+          mode: 'cors',
+        })
+          .then(response => {
+            statusEl.textContent = 'Message sent successfully!';
+            form.reset();
+          })
+          .catch(error => {
+            statusEl.textContent = 'Error sending message.';
+            console.error('Error!', error.message);
+          })
+          .finally(() => {
+            if (submitButton) {
+              submitButton.disabled = false;
+              submitButton.textContent = originalButtonText;
+            }
+          });
       });
     })();
   </script>
