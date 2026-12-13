@@ -117,6 +117,16 @@
           </div>
 
           <div class="mt-4">
+            <label class="block" for="contact-phone">
+              Phone number (optional)
+            </label>
+            <input id="contact-phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555" pattern="(\+?1[ \(\)\- .]*)?(\([0-9]{3}\)[ \(\)\- .]*|[0-9]{3}[ \(\)\- .]*)[0-9]{3}[ \(\)\- .]*[0-9]{4}" data-error="contact-phone-error" class="mt-1 block w-full" />
+            <div id="contact-phone-error" class="error-msg hidden">
+              <span role="img" aria-label="Error">❌</span> Please enter a valid phone number.
+            </div>
+          </div>
+
+          <div class="mt-4">
             <label class="block" for="contact-reason">
               Reason for contacting <span aria-hidden="true">*</span>
             </label>
@@ -131,8 +141,8 @@
         </form>
         <p id="contact-form-status" role="status" aria-live="polite" class="mt-4"></p>
         <p class="mt-4 hidden" id="contact-form-error-fallback">
-          If the form does not work, please call
-          <a href="tel:+13604798388">(360) 479-8388</a>.
+          Please either call <a href="tel:+13604798388">(360) 479-8388</a> or send an email to one of the email
+          addresses listed at the top of this page instead.
         </p>
       </section>
 
@@ -191,7 +201,7 @@
 
   <script>
     (function () {
-      const SEND_MESSAGE_SCRIPT_URL = 'https://script.google.com/a/macros/bremertonsports.com/s/AKfycbyLNCROZzwBnwfSJVTT-Ptg9GQcB5FLG0uejpCIZCgN85wgvB7taiXiGp222pjCPzlEGQ/exec';
+      const SEND_MESSAGE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHtCsd7n27b2YtwbdhymvzgkUiulD34qp-JyDlsMoGaV1OZg-si0_2jarcQHQ-p-ariA/exec';
       const form = document.getElementById('contact-form');
 
       if (!form) return;
@@ -235,6 +245,27 @@
         if (el.checkValidity()) linkError(el, false);
       });
 
+      const phoneInput = document.getElementById('contact-phone');
+
+      if (phoneInput) {
+        phoneInput.addEventListener('blur', () => {
+          // Strip everything except digits; drop a leading US country code, then format as (XXX) XXX-XXXX.
+          let digits = phoneInput.value.replace(/\D+/g, '');
+
+          if (digits.length === 11 && digits.startsWith('1')) {
+            digits = digits.slice(1);
+          }
+
+          if (digits.length >= 10) {
+            phoneInput.value = `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
+          }
+
+          if (phoneInput.checkValidity()) {
+            linkError(phoneInput, false);
+          }
+        });
+      }
+
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         statusEl.textContent = '';
@@ -263,12 +294,31 @@
           mode: 'cors',
         })
           .then(response => {
+            if (!response.ok) {
+              throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            if (!response.redirected && response.status !== 'success') {
+              throw new Error(`Message failed with ${response.status}: ${response.message}`);
+            }
+
+            // Get the redirected URL and check if the JSON response contains 'success'
+
+            response.json()
+              .then(data => {
+                if (data.status !== 'success') {
+                  throw new Error(`Message failed with ${data.status}: ${data.message}`);
+                }
+              });
+
+
             statusEl.textContent = 'Message sent successfully!';
             form.reset();
           })
           .catch(error => {
             statusEl.textContent = 'Error sending message.';
             console.error('Error!', error.message);
+            fallbackEl.classList.remove('hidden');
           })
           .finally(() => {
             if (submitButton) {
