@@ -27,8 +27,8 @@ npm run start    # Starts local dev server on port 3000
 ### CSS Development
 - For CSS layout and styling, opt to use TailwindCSS utility classes instead of writing custom CSS, unless a specific design requirement cannot be met with TailwindCSS.
 - Each page has its own CSS file in `src/` directory
-- Use `npm run build:{page-name}` to build specific page CSS
-- Use `npm run watch:{page-name}` for live reload during development
+- Use `node scripts/build.mjs build [name-filter]` to build all CSS (or only files whose path matches the filter)
+- Use `npm run watch` to watch and rebuild all stylesheets during development
 - Common styles are in `src/common.css` and `src/fonts.css`
 
 ### TailwindCSS Conventions
