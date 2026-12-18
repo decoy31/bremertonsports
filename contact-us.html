@@ -70,7 +70,7 @@
       <section class="mt-6">
         <h3 id="send-message" class="text-2xl sm:text-3xl">Send us a message</h3>
         <p class="mt-4">Fields marked <span aria-hidden="true">*</span> are required.</p>
-        <form id="contact-form" name="bsc-website-contact" class="mt-4 max-w-xl">
+        <form id="contact-form" name="bsc-website-contact" class="mt-4 max-w-xl" data-netlify-recaptcha="true" netlify>
           <div class="mt-4">
             <label class="block" for="contact-recipient">
               Who should this go to? <span aria-hidden="true">*</span>
@@ -108,7 +108,7 @@
             </label>
             <input id="contact-email" name="email" type="email" autocomplete="email" required data-error="contact-email-error" class="mt-1 block w-full" />
             <div id="contact-email-error" class="error-msg hidden">
-              <span role="img" aria-label="Error">❌</span> Email address is required.
+              <span role="img" aria-label="Error">❌</span> Valid email address is required.
             </div>
           </div>
 
@@ -130,6 +130,9 @@
             <div id="contact-reason-error" class="error-msg hidden">
               <span role="img" aria-label="Error">❌</span> Reason for contacting is required.
             </div>
+          </div>
+          <div class="mt-4">
+            <div data-netlify-recaptcha="true"></div>
           </div>
           <div class="mt-4">
             <button type="submit" class="rounded bg-light-blue px-4 py-2 font-semibold text-white hover:bg-dark-blue focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-light-blue">Send message</button>
