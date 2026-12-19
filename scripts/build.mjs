@@ -15,10 +15,15 @@ const srcDir = path.join(root, 'src');
 const distDir = path.join(root, 'dist');
 
 // Resolve the real Tailwind CLI entry and run it via node directly.
-// Spawning the .bin/tailwindcss.cmd shim fails under spawnSync on Windows
-// (EINVAL) unless shell:true is used, which also mangles quoting.
+// NOTE: `require.resolve('@tailwindcss/cli/package.json')` resolves the
+// package manifest (the package only exports "./package.json"), not the CLI
+// entry, so read the bin path from the manifest instead.
 const require = createRequire(import.meta.url);
-const tailwindCliPath = require.resolve('@tailwindcss/cli/package.json');
+const tailwindCliPkg = require.resolve('@tailwindcss/cli/package.json');
+const tailwindCliPath = path.join(
+  path.dirname(tailwindCliPkg),
+  require(tailwindCliPkg).bin.tailwindcss
+);
 
 async function findCssFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
