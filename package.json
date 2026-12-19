@@ -27,7 +27,6 @@
     "@tailwindcss/forms": "0.5.11",
     "autoprefixer": "10.7.1",
     "netlify": "27.23.0",
-    "netlify-plugin-image-optim": "0.4.0",
     "postcss": "8.5.34",
     "postcss-import": "17.0.1",
     "postcss-nesting": "14.0.3",
