@@ -22,7 +22,7 @@
   <meta property="og:image" content="https://bremertonsports.com/assets/images/center/outside-3-23-2022.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:alt" content="Photograph of the Bremerton Sports Center facility from the southeast corner looking northwest." />
-  <script defer src="https://www.google.com/recaptcha/enterprise.js?render=6Lfgc0suAAAAAJpPOs1QQRh0MNdjdJO1k4TtqbjF"></script>
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6Lfgc0suAAAAAJpPOs1QQRh0MNdjdJO1k4TtqbjF"></script>
 </head>
 
 <body class="antialiased">
@@ -68,7 +68,7 @@
         </ul>
       </section>
 
-      <section class="mt-6">
+      <section id="send-message-section" class="mt-6">
         <h3 id="send-message" class="text-2xl sm:text-3xl">Send us a message</h3>
         <p class="mt-4">Fields marked <span aria-hidden="true">*</span> are required.</p>
         <form id="contact-form" name="bsc-website-contact" class="mt-4 max-w-xl">
@@ -78,9 +78,6 @@
             </label>
             <select id="contact-recipient" name="recipient" required data-error="contact-recipient-error" class="mt-1 block w-full">
               <option value="">Select a recipient</option>
-
-              <option value="tim.duffey@bremertonsports.com">Tim Duffey</option>
-
               <option value="cafe@bremertonsports.com">Cafe Lead</option>
               <option value="feedback@bremertonsports.com">Feedback</option>
               <option value="gm@bremertonsports.com">General Manager</option>
@@ -135,8 +132,15 @@
               <span role="img" aria-label="Error">❌</span> Reason for contacting is required.
             </div>
           </div>
-          <div class="mt-4">
-            <button type="submit" class="rounded bg-light-blue px-4 py-2 font-semibold text-white hover:bg-dark-blue focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-light-blue">Send message</button>
+          <div class="mt-4 flex items-center gap-x-4">
+            <button type="submit" class="rounded bg-light-blue px-4 py-2 font-semibold text-white hover:bg-dark-blue focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-light-blue cursor-pointer">Send message</button>
+            <div class="flex-1">
+              <p id="contact-form-status" role="status" aria-live="polite"></p>
+              <p class="mt-2 hidden" id="contact-form-error-fallback">
+                Please either call <a href="tel:+13604798388">(360) 479-8388</a> or send an email to one of the email
+                addresses listed at the top of this page instead.
+              </p>
+            </div>
           </div>
           <div class="mt-2">
             <p>
@@ -151,11 +155,6 @@
             </p>
           </div>
         </form>
-        <p id="contact-form-status" role="status" aria-live="polite" class="mt-4"></p>
-        <p class="mt-4 hidden" id="contact-form-error-fallback">
-          Please either call <a href="tel:+13604798388">(360) 479-8388</a> or send an email to one of the email
-          addresses listed at the top of this page instead.
-        </p>
       </section>
 
       <section class="mt-6">
@@ -213,15 +212,46 @@
 
   <script>
     (function () {
-      const SEND_MESSAGE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybNgRoXVde9DRny4P0SKwP4EFQ-SS2-LdkzI4fokAkw6L2eHaaxGjtt_RWX8ZGLt4j2w/exec';
+      const params = new URLSearchParams(window.location.search);
+      const isDev = params.has('dev');
+
+      if (!window.grecaptcha?.enterprise || typeof window.grecaptcha.enterprise.ready !== 'function') {
+        const sendMessageSection = document.getElementById('send-message-section');
+
+        if (sendMessageSection && !isDev) {
+          sendMessageSection.remove();
+        }
+
+        if (isDev) {
+          console.error('reCAPTCHA Enterprise script failed to load.');
+        } else {
+          throw new Error('reCAPTCHA Enterprise script failed to load.');
+        }
+      }
+
+      initSendMessageForm(isDev);
+    })();
+
+    function initSendMessageForm(isDev = false) {
+      const SEND_MESSAGE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBcXrT0t6ag66F85CEhZ6nKwB4F7LICH-mBRAABoVPmI3YJdFwc61zf-fc770nbF_MzQ/exec';
       const form = document.getElementById('contact-form');
 
       if (!form) return;
 
+      const contactRecipientSelect = document.getElementById('contact-recipient');
       const statusEl = document.getElementById('contact-form-status');
       const fallbackEl = document.getElementById('contact-form-error-fallback');
       const submitButton = form.querySelector('button[type="submit"]');
       let originalButtonText = submitButton ? submitButton.textContent : '';
+
+      if (isDev) {
+        // Add a default option for development purposes.
+        const devOption = document.createElement('option');
+        devOption.value = 'tim.duffey@bremertonsports.com';
+        devOption.textContent = 'Tim Duffey (Dev)';
+        contactRecipientSelect.insertBefore(devOption, contactRecipientSelect.childNodes[2]);
+        contactRecipientSelect.value = 'tim.duffey@bremertonsports.com';
+      }
 
       const linkError = (input, shouldLink) => {
         const errorId = input.dataset.error;
@@ -299,48 +329,51 @@
           submitButton.textContent = 'Sending…';
         }
 
-        grecaptcha.enterprise.ready(async () => {
-          const action = 'CONTACT';
-          const token = await grecaptcha.enterprise.execute('6Lfgc0suAAAAAJpPOs1QQRh0MNdjdJO1k4TtqbjF', { action });
+        try {
+          grecaptcha.enterprise.ready(async () => {
+            try {
+              const action = 'CONTACT';
+              const token = await grecaptcha.enterprise.execute('6Lfgc0suAAAAAJpPOs1QQRh0MNdjdJO1k4TtqbjF', { action });
 
-          const formData = new FormData(form);
-          formData.append('recaptchaToken', token);
-          formData.append('recaptchaAction', action);
+              const formData = new FormData(form);
+              formData.append('recaptchaToken', token);
+              formData.append('recaptchaAction', action);
 
-          try {
-            const response = await postFormData(SEND_MESSAGE_SCRIPT_URL, formData);
+              const response = await postFormData(SEND_MESSAGE_SCRIPT_URL, formData);
 
-            if (!response.ok) {
-              throw new Error(`HTTP error! status: ${response.status}`);
+              if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+              }
+
+              if (!response.redirected && response.status !== 'success') {
+                throw new Error(`Message failed with ${response.status}: ${response.message}`);
+              }
+
+              // Check if the JSON response contains 'success'.
+              const data = await response.json();
+
+              if (data.status !== 'success') {
+                throw new Error(`Message failed with ${data.status}: ${data.message}`);
+              }
+
+              statusEl.textContent = '✅ Message sent successfully';
+              form.reset();
+            } catch (error) {
+              statusEl.textContent = '❌ Error sending message';
+              console.error('Error!', error.message);
+              fallbackEl.classList.remove('hidden');
+            } finally {
+              if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+              }
             }
-
-            if (!response.redirected && response.status !== 'success') {
-              throw new Error(`Message failed with ${response.status}: ${response.message}`);
-            }
-
-            // Check if the JSON response contains 'success'.
-            response.json()
-              .then(data => {
-                if (data.status !== 'success') {
-                  throw new Error(`Message failed with ${data.status}: ${data.message}`);
-                }
-              });
-
-            statusEl.textContent = 'Message sent successfully!';
-            form.reset();
-          } catch (error) {
-            statusEl.textContent = 'Error sending message.';
-            console.error('Error!', error.message);
-            fallbackEl.classList.remove('hidden');
-          } finally {
-            if (submitButton) {
-              submitButton.disabled = false;
-              submitButton.textContent = originalButtonText;
-            }
-          }
-        });
+          });
+        } catch (e) {
+          console.error('reCAPTCHA `ready` call failed:', e);
+        }
       });
-    })();
+    }
 
     async function postFormData(url, body) {
         return await fetch(url, {
